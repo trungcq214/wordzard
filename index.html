@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Wordzard — A word-scramble tower defense game. Unscramble words to cast spells and defend your tower from monsters!">
+  <title>Wordzard — Word Wizard Tower Defense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-item">
+        <span class="hud-label">WAVE</span>
+        <span id="hudWave" class="hud-value">1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="hudScore" class="hud-value">0</span>
+      </div>
+    </div>
+    <div class="hud-center">
+      <span id="hudCombo" class="hud-combo"></span>
+    </div>
+    <div class="hud-right">
+      <span id="fpsDisplay" class="fps">60 FPS</span>
+    </div>
+  </div>
+
+  <!-- Word Input Section -->
+  <div id="inputSection" class="hidden">
+    <div class="word-area">
+      <div id="spellHint" class="spell-hint"></div>
+      <div id="wordDisplay" class="scrambled-word">READY</div>
+      <input type="text" id="wordInput" class="word-input" placeholder="Type the word..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+  </div>
+
+  <!-- Menu Screen -->
+  <div id="menuScreen" class="overlay">
+    <div class="menu-content">
+      <h1 class="game-title">
+        <span class="title-emoji">🧙‍♂️</span>
+        <span class="title-text">Wordzard</span>
+      </h1>
+      <p class="game-subtitle">Unscramble words. Cast spells. Defend your tower.</p>
+      <div class="menu-info">
+        <div class="info-card">
+          <span>📝</span>
+          <p>Unscramble the letters to form a word</p>
+        </div>
+        <div class="info-card">
+          <span>✨</span>
+          <p>Each correct word casts a random spell</p>
+        </div>
+        <div class="info-card">
+          <span>🐔</span>
+          <p>Some spells are... not very useful</p>
+        </div>
+      </div>
+      <button id="startBtn" class="btn-primary">Begin Adventure</button>
+      <div id="leaderboardSection" class="leaderboard-section">
+        <h3>🏆 Leaderboard</h3>
+        <ul id="leaderboardList" class="leaderboard-list">
+          <li class="empty">No scores yet. Be the first!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameOverScreen" class="overlay hidden">
+    <div class="menu-content gameover-content">
+      <h2 class="gameover-title">💀 Tower Fallen</h2>
+      <div class="gameover-stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span id="finalScore" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Wave</span>
+          <span id="finalWave" class="stat-value">1</span>
+        </div>
+      </div>
+      <div class="save-section">
+        <div class="name-input-wrap">
+          <input type="text" id="nameInput" class="name-input" placeholder="Enter your name" maxlength="16">
+        </div>
+        <button id="saveScoreBtn" class="btn-secondary">Save Score</button>
+      </div>
+      <button id="restartBtn" class="btn-primary">Try Again</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
