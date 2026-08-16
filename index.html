@@ -27,8 +27,11 @@
     </div>
     <div class="hud-center">
       <span id="hudCombo" class="hud-combo"></span>
+      <span id="dailyBadge" class="daily-badge hidden">📅 DAILY</span>
     </div>
     <div class="hud-right">
+      <button id="soundBtn" class="icon-btn" title="Toggle Sound">🔊</button>
+      <button id="pauseBtn" class="icon-btn hidden" title="Pause (ESC)">⏸</button>
       <span id="fpsDisplay" class="fps">60 FPS</span>
     </div>
   </div>
@@ -37,9 +40,33 @@
   <div id="inputSection" class="hidden">
     <div class="word-area">
       <div id="spellHint" class="spell-hint"></div>
+      <div id="wordTypeIndicator" class="word-type"></div>
       <div id="wordDisplay" class="scrambled-word">READY</div>
-      <input type="text" id="wordInput" class="word-input" placeholder="Type the word..." autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="timerBar" class="timer-bar">
+        <div id="timerFill" class="timer-fill"></div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="wordInput" class="word-input" placeholder="Type the word..." autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="hintBtn" class="hint-btn" title="Hint (Tab)">💡 <span id="hintCount">2</span></button>
+      </div>
     </div>
+  </div>
+
+  <!-- Spell Card Selection -->
+  <div id="spellCards" class="spell-cards-container hidden"></div>
+
+  <!-- Upgrade Selection -->
+  <div id="upgradeScreen" class="overlay hidden">
+    <div class="upgrade-content">
+      <h2 class="upgrade-title">⬆️ Choose an Upgrade</h2>
+      <p class="upgrade-sub">Wave cleared! Pick a reward.</p>
+      <div id="upgradeOptions" class="upgrade-options"></div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pauseOverlay" class="pause-overlay hidden">
+    <button id="resumeBtn" class="btn-primary">▶ Resume</button>
   </div>
 
   <!-- Menu Screen -->
@@ -51,21 +78,16 @@
       </h1>
       <p class="game-subtitle">Unscramble words. Cast spells. Defend your tower.</p>
       <div class="menu-info">
-        <div class="info-card">
-          <span>📝</span>
-          <p>Unscramble the letters to form a word</p>
-        </div>
-        <div class="info-card">
-          <span>✨</span>
-          <p>Each correct word casts a random spell</p>
-        </div>
-        <div class="info-card">
-          <span>🐔</span>
-          <p>Some spells are... not very useful</p>
-        </div>
+        <div class="info-card"><span>📝</span><p>Unscramble the letters to form a word</p></div>
+        <div class="info-card"><span>🃏</span><p>Choose 1 of 3 spell cards each round</p></div>
+        <div class="info-card"><span>🐔</span><p>Some spells are... not very useful</p></div>
+        <div class="info-card"><span>⬆️</span><p>Pick upgrades between waves</p></div>
       </div>
-      <button id="startBtn" class="btn-primary">Begin Adventure</button>
-      <div id="leaderboardSection" class="leaderboard-section">
+      <div class="menu-buttons">
+        <button id="startBtn" class="btn-primary">Begin Adventure</button>
+        <button id="dailyBtn" class="btn-secondary">📅 Daily Challenge</button>
+      </div>
+      <div class="leaderboard-section">
         <h3>🏆 Leaderboard</h3>
         <ul id="leaderboardList" class="leaderboard-list">
           <li class="empty">No scores yet. Be the first!</li>
@@ -79,14 +101,8 @@
     <div class="menu-content gameover-content">
       <h2 class="gameover-title">💀 Tower Fallen</h2>
       <div class="gameover-stats">
-        <div class="stat">
-          <span class="stat-label">Score</span>
-          <span id="finalScore" class="stat-value">0</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Wave</span>
-          <span id="finalWave" class="stat-value">1</span>
-        </div>
+        <div class="stat"><span class="stat-label">Score</span><span id="finalScore" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Wave</span><span id="finalWave" class="stat-value">1</span></div>
       </div>
       <div class="save-section">
         <div class="name-input-wrap">
